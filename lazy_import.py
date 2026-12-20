@@ -27,3 +27,10 @@ class LazyImport:
                 if self._module is None:
                     self._module = import_module(self._mod_name, self._pkg_name)
         return getattr(self._module, attr)
+
+    def __dir__(self) -> list[str]:
+        if self._module is None:
+            with self._lock:
+                if self._module is None:
+                    self._module = import_module(self._mod_name, self._pkg_name)
+        return dir(self._module)

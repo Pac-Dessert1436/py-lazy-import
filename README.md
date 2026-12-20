@@ -5,6 +5,8 @@ A lightweight utility module for Python, allowing you to import modules lazily. 
 
 The module implements a thread-safe lazy loading mechanism that imports the module only when an attribute from it is accessed for the first time.
 
+> **Update on December 21, 2026**: Added `__dir__` method to the `LazyImport` class within the module, along with `testfile.py` for unit testing.
+
 ## Features
 - Thread-safe implementation using locks
 - Memory efficient by delaying module loading
@@ -19,6 +21,11 @@ git clone https://github.com/Pac-Dessert1436/py-lazy-import.git
 cd py-lazy-import
 cp lazy_import.py /your/project/directory/
 ```
+
+> **Optional**: Run the unit tests to ensure the module works as expected:
+> ```bash
+> python testfile.py
+> ```
 
 ### Direct Download
 Simply download the `lazy_import.py` file and add it to your project.
